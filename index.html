@@ -10,9 +10,6 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Lucide React Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
     <!-- Google Fonts for better typography -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     
@@ -33,6 +30,17 @@
                 transform: rotate(360deg);
             }
         }
+
+        .icon {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            stroke: currentColor;
+        }
     </style>
 </head>
 <body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
@@ -48,14 +56,60 @@
     <!-- App Component -->
     <script type="text/babel">
         const { useState } = React;
-        const lucide = window.lucide;
 
-        // Función para crear componentes de iconos
-        const createIcon = (name, props = {}) => {
-            const IconComponent = lucide[name];
-            if (!IconComponent) return null;
-            return React.createElement(IconComponent, props);
-        };
+        // Iconos como componentes SVG
+        const Sparkles = (props) => (
+            <svg viewBox="0 0 24 24" className="icon" {...props}>
+                <path d="M9.937 15.407A6 6 0 0 1 8.05 3.66M19.979 2.5c.156.312.312.625.468.937M19 6.63a6 6 0 0 1 1.88 11.748M4 19.5a9 9 0 0 1 8.827-13.984"/>
+                <path d="M7 16l1.414-1.414M12.5 12.5l2-2"/>
+            </svg>
+        );
+
+        const Copy = (props) => (
+            <svg viewBox="0 0 24 24" className="icon" {...props}>
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+            </svg>
+        );
+
+        const Check = (props) => (
+            <svg viewBox="0 0 24 24" className="icon" {...props}>
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        );
+
+        const Heart = (props) => (
+            <svg viewBox="0 0 24 24" className="icon" {...props}>
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+        );
+
+        const Lightbulb = (props) => (
+            <svg viewBox="0 0 24 24" className="icon" {...props}>
+                <path d="M15 14c.2-1 .7-1.7 1-2.5a6 6 0 0 0-9 0c.3.8.8 1.5 1 2.5"/>
+                <path d="M9 18h6M10 21h4a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"/>
+                <circle cx="12" cy="9" r="6"/>
+            </svg>
+        );
+
+        const Compass = (props) => (
+            <svg viewBox="0 0 24 24" className="icon" {...props}>
+                <circle cx="12" cy="12" r="10"/>
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+        );
+
+        const Shield = (props) => (
+            <svg viewBox="0 0 24 24" className="icon" {...props}>
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+        );
+
+        const MessageSquare = (props) => (
+            <svg viewBox="0 0 24 24" className="icon" {...props}>
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+        );
 
         const archangels = [
             {
@@ -70,7 +124,7 @@
                     button: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500',
                     icon: 'text-blue-300',
                 },
-                iconName: 'Shield',
+                Icon: Shield,
             },
             {
                 name: 'Gabriel',
@@ -84,7 +138,7 @@
                     button: 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500',
                     icon: 'text-amber-300',
                 },
-                iconName: 'MessageSquare',
+                Icon: MessageSquare,
             },
             {
                 name: 'Rafael',
@@ -98,7 +152,7 @@
                     button: 'bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500',
                     icon: 'text-emerald-300',
                 },
-                iconName: 'Heart',
+                Icon: Heart,
             },
             {
                 name: 'Uriel',
@@ -112,7 +166,7 @@
                     button: 'bg-yellow-600 hover:bg-yellow-700 focus:ring-yellow-500',
                     icon: 'text-yellow-300',
                 },
-                iconName: 'Lightbulb',
+                Icon: Lightbulb,
             },
         ];
 
@@ -145,9 +199,7 @@
                         {/* Header */}
                         <header className="text-center mb-12 lg:mb-16">
                             <div className="flex justify-center mb-6">
-                                {createIcon('Sparkles', {
-                                    className: 'w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 text-purple-300',
-                                })}
+                                <Sparkles className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 text-purple-300" />
                             </div>
                             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black mb-4 bg-gradient-to-r from-purple-200 via-pink-200 to-purple-200 bg-clip-text text-transparent">
                                 Oráculo de los Arcángeles
@@ -173,9 +225,7 @@
                             >
                                 {/* Icono y Nombre */}
                                 <div className="flex items-center justify-center mb-8 sm:mb-10">
-                                    {createIcon(currentArchangel.iconName, {
-                                        className: `w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 mr-4 ${currentArchangel.colors.icon}`,
-                                    })}
+                                    <currentArchangel.Icon className={`w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 mr-4 ${currentArchangel.colors.icon}`} />
                                     <div className="text-left">
                                         <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-black ${currentArchangel.colors.text}`}>
                                             {currentArchangel.name}
@@ -207,16 +257,12 @@
                                 >
                                     {copied ? (
                                         <>
-                                            {createIcon('Check', {
-                                                className: 'w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8',
-                                            })}
+                                            <Check className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
                                             <span>¡Copiado!</span>
                                         </>
                                     ) : (
                                         <>
-                                            {createIcon('Copy', {
-                                                className: 'w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8',
-                                            })}
+                                            <Copy className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
                                             <span>Copiar Mensaje</span>
                                         </>
                                     )}
@@ -224,9 +270,7 @@
                             </div>
                         ) : (
                             <div className="bg-slate-800 rounded-2xl p-8 sm:p-10 lg:p-12 shadow-2xl text-center mb-8">
-                                {createIcon('Compass', {
-                                    className: 'w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 text-purple-300 mx-auto mb-6',
-                                })}
+                                <Compass className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 text-purple-300 mx-auto mb-6" />
                                 <p className="text-xl sm:text-2xl lg:text-3xl text-purple-200 font-light">
                                     Abre tu corazón a un mensaje celestial
                                 </p>
@@ -241,9 +285,7 @@
                                 className="inline-flex items-center gap-3 px-8 sm:px-10 lg:px-12 py-5 sm:py-6 lg:py-7 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:from-slate-600 disabled:to-slate-600 text-white text-lg sm:text-xl lg:text-2xl font-bold rounded-full shadow-2xl transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-purple-400 hover:scale-105 disabled:scale-100"
                                 aria-label="Recibir mensaje de luz"
                             >
-                                {createIcon('Sparkles', {
-                                    className: 'w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8',
-                                })}
+                                <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
                                 <span>Recibir Mensaje de Luz</span>
                             </button>
                         </div>
@@ -259,7 +301,8 @@
             );
         }
 
-        ReactDOM.render(<App />, document.getElementById('root'));
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
     </script>
 </body>
 </html>
